@@ -1,0 +1,27 @@
+<br><br>
+
+<div class="container mt-5 pt-4">
+<h3 class="mb-3 text-center fs-1" style="color: #6f42c1;">{{ title }}</h3>
+<h2 class="mb-3 text-center fs-1" style="color: #6f42c1;">Total Card Item {{count}}</h2>
+<h2 class="mb-3 text-center fs-1" style="color: #6f42c1;">Total Card Price {{totalTK}}</h2>
+
+
+  <div class="row">
+    <div class="col-md-3 mb-4" *ngFor="let p of products">
+      <div class="card h-100 shadow-sm">
+        <img [src]="p.image" class="card-img-top" alt="{{ p.name }}">
+
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text text-muted mb-2">
+            Category: {{ p.category }}
+          </p>
+          <h6 class="text-success fw-bold">৳{{ p.price }}</h6>
+          <button class="btn btn-primary btn-sm mt-2" (click)="addToCart(p)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

@@ -1,0 +1,101 @@
+<div class="container my-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <h2 class="text-center text-primary mb-4">🛒 Product Form</h2>
+
+    <form #productForm="ngForm" (ngSubmit)="changeValue()">
+
+      <!-- ID -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Product ID</label>
+        <input
+          type="number"
+          class="form-control"
+          name="id"
+          [(ngModel)]="id"
+          required
+          readonly>
+      </div>
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Product Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="name"
+          [(ngModel)]="name"
+          required>
+      </div>
+
+      <!-- Price -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Price (₹)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="price"
+          [(ngModel)]="price"
+          required>
+      </div>
+
+      <!-- Category -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Category</label>
+        <select
+          class="form-select"
+          name="category"
+          [(ngModel)]="category"
+          required>
+          <option value="">Select a category</option>
+          <option>Electronics</option>
+          <option>Accessories</option>
+          <option>Clothing</option>
+          <option>Home Appliances</option>
+        </select>
+      </div>
+
+      <!-- Color -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Color Style</label>
+        <input
+          type="text"
+          class="form-control"
+          name="color"
+         
+          placeholder="e.g. background-color:blue;">
+      </div>
+
+      <!-- Image URL -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Image URL</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          name="image"
+          [(ngModel)]="image"></textarea>
+      </div>
+
+      <!-- Image Preview -->
+      <div class="text-center my-4">
+        <div [style]="" class="d-inline-block p-3 rounded-4">
+          <img
+            [src]="image || 'https://via.placeholder.com/250x200?text=No+Image'"
+            [alt]="name"
+            height="200"
+            width="250"
+            class="rounded-4 shadow-sm border">
+        </div>
+        <p class="mt-2 fw-semibold">{{ name }}</p>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button
+          class="btn btn-success px-4 py-2 fw-semibold"
+          [disabled]="!productForm.valid">
+          💾 Save Product
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
